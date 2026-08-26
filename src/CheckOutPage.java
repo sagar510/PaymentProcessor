@@ -1,8 +1,8 @@
 import PaymentTypeLogic.PaymentProcessor;
 
 public class CheckOutPage {
-    public void pay(String type, double amount) {
-        PaymentProcessor paymentProcessor = PaymentFactory.getPaymentLogic(type);
+    public void pay(PaymentNetwork paymentNetwork, double amount) {
+        PaymentProcessor paymentProcessor = PaymentFactory.getPaymentLogic(paymentNetwork);
         paymentProcessor.pay(amount);
     }
 }

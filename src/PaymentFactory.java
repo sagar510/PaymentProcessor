@@ -1,17 +1,22 @@
 import PaymentTypeLogic.PaymentProcessor;
 import PaymentTypeLogic.impls.IMPSPayment;
+import PaymentTypeLogic.impls.RUPAYPayment;
 import PaymentTypeLogic.impls.UPIPayment;
 
 public class PaymentFactory {
 
-    public static PaymentProcessor getPaymentLogic(String type) {
-        if (type.equals("UPI")) {
-            return new UPIPayment();
-        } else if (type.equals("IMPS")) {
-            return new IMPSPayment();
+    public static PaymentProcessor getPaymentLogic(PaymentNetwork paymentNetwork) {
+        switch (paymentNetwork){
+            case UPI -> {
+                return new UPIPayment();
+            }
+            case IMPS -> {
+                return new IMPSPayment();
+            }
+            case RUPAY -> {
+                return new RUPAYPayment();
+            }
+            default -> throw new RuntimeException("No such payment network exist");
         }
-
-        return null;
     }
-
 }
